@@ -1,16 +1,11 @@
-# ============================================================
-# .gitignore — AerialVision (Tubes Viskom)
-# Python + Streamlit + Ultralytics YOLOv8 + Jupyter Notebook
-# ============================================================
-
-# ---------- Python ----------
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 *.pyd
 
-# ---------- Virtual environment / tooling ----------
+# Virtual environments and build artifacts
 .venv/
 venv/
 env/
@@ -28,33 +23,33 @@ dist/
 .coverage.*
 htmlcov/
 
-# ---------- Jupyter Notebook ----------
+# Jupyter
 .ipynb_checkpoints/
 .virtual_documents/
 
-# ---------- Streamlit ----------
-# config.toml tetap di-commit; hanya file rahasia yang diabaikan
+# Local notes
+docs/
+
+# Streamlit
 .streamlit/secrets.toml
 .cache/
 
-# ---------- Ultralytics / YOLO ----------
-# Folder output training & evaluasi lokal (default Ultralytics)
+# Ultralytics / YOLO
 runs/
 sar_experiments/
 wandb/
 mlruns/
 logs/
 
-# Bobot pretrained COCO yang diunduh otomatis di root (mis. yolov8s.pt)
+# Pretrained weights downloaded to project root
 /yolov8*.pt
 /yolo11*.pt
 
-# Checkpoint terakhir tidak dipakai aplikasi.
-# Catatan: Exp*/weights/best.pt TETAP di-commit karena dibaca app.py.
+# Training checkpoints (keep best.pt, required by app.py)
 **/weights/last.pt
 **/weights/*.ckpt
 
-# Hasil export model (ONNX, TensorRT, dll.) — tidak dipakai app.py
+# Exported models
 *.onnx
 *.engine
 *.tflite
@@ -64,25 +59,25 @@ logs/
 *_web_model/
 *_ncnn_model/
 
-# Cache dataset unduhan kagglehub (biasanya di luar repo, untuk jaga-jaga)
+# Dataset cache and Kaggle credentials
 datasets/
 kaggle.json
 .kaggle/
 
-# ---------- Rahasia / environment ----------
+# Environment and secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# ---------- OS ----------
+# OS files
 .DS_Store
 Thumbs.db
 Desktop.ini
 *.lnk
 
-# ---------- Editor / IDE ----------
+# Editors
 .vscode/
 .idea/
 *.swp
