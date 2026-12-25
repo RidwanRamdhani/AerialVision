@@ -1,0 +1,31 @@
+Size_640,AR_Type,Group,n_GT,Model,Recall,Mean_IoU_TP
+Small (<32²@640),Round (0.67-1.5),Small × Round (n=13),13,Exp1_Pretrained_COCO,0.0,
+Small (<32²@640),Round (0.67-1.5),Small × Round (n=13),13,Exp2_Finetuned_Pretrained,0.6923076923076923,0.789518415927887
+Small (<32²@640),Round (0.67-1.5),Small × Round (n=13),13,Exp3_Ciccone_P2_PBFPN,0.6153846153846154,0.807420551776886
+Small (<32²@640),Round (0.67-1.5),Small × Round (n=13),13,Exp4_Zhao_ProxyVis_TL,0.7692307692307693,0.8022732734680176
+Small (<32²@640),Round (0.67-1.5),Small × Round (n=13),13,Exp5_Ciccone_Zhao_TL,0.6923076923076923,0.7937310338020325
+Small (<32²@640),Non-Round,Small × Non-Round (n=103),103,Exp1_Pretrained_COCO,0.038834951456310676,0.6612237691879272
+Small (<32²@640),Non-Round,Small × Non-Round (n=103),103,Exp2_Finetuned_Pretrained,0.7087378640776699,0.754771888256073
+Small (<32²@640),Non-Round,Small × Non-Round (n=103),103,Exp3_Ciccone_P2_PBFPN,0.6796116504854369,0.7562729120254517
+Small (<32²@640),Non-Round,Small × Non-Round (n=103),103,Exp4_Zhao_ProxyVis_TL,0.6699029126213593,0.746570348739624
+Small (<32²@640),Non-Round,Small × Non-Round (n=103),103,Exp5_Ciccone_Zhao_TL,0.6990291262135923,0.7529236674308777
+Medium (32²-96²@640),Round (0.67-1.5),Medium × Round (n=104),104,Exp1_Pretrained_COCO,0.1346153846153846,0.697429358959198
+Medium (32²-96²@640),Round (0.67-1.5),Medium × Round (n=104),104,Exp2_Finetuned_Pretrained,0.9230769230769231,0.8361907005310059
+Medium (32²-96²@640),Round (0.67-1.5),Medium × Round (n=104),104,Exp3_Ciccone_P2_PBFPN,0.8942307692307693,0.8346281051635742
+Medium (32²-96²@640),Round (0.67-1.5),Medium × Round (n=104),104,Exp4_Zhao_ProxyVis_TL,0.9134615384615384,0.8316589593887329
+Medium (32²-96²@640),Round (0.67-1.5),Medium × Round (n=104),104,Exp5_Ciccone_Zhao_TL,0.8942307692307693,0.8271096348762512
+Medium (32²-96²@640),Non-Round,Medium × Non-Round (n=405),405,Exp1_Pretrained_COCO,0.24444444444444444,0.8178526759147644
+Medium (32²-96²@640),Non-Round,Medium × Non-Round (n=405),405,Exp2_Finetuned_Pretrained,0.9604938271604938,0.830660879611969
+Medium (32²-96²@640),Non-Round,Medium × Non-Round (n=405),405,Exp3_Ciccone_P2_PBFPN,0.9382716049382716,0.83613520860672
+Medium (32²-96²@640),Non-Round,Medium × Non-Round (n=405),405,Exp4_Zhao_ProxyVis_TL,0.9333333333333333,0.8366694450378418
+Medium (32²-96²@640),Non-Round,Medium × Non-Round (n=405),405,Exp5_Ciccone_Zhao_TL,0.9382716049382716,0.8310348391532898
+Large (>=96²@640),Round (0.67-1.5),Large × Round (n=33),33,Exp1_Pretrained_COCO,0.3939393939393939,0.8503382802009583
+Large (>=96²@640),Round (0.67-1.5),Large × Round (n=33),33,Exp2_Finetuned_Pretrained,0.9696969696969697,0.8790956735610962
+Large (>=96²@640),Round (0.67-1.5),Large × Round (n=33),33,Exp3_Ciccone_P2_PBFPN,1.0,0.8623397350311279
+Large (>=96²@640),Round (0.67-1.5),Large × Round (n=33),33,Exp4_Zhao_ProxyVis_TL,0.9696969696969697,0.8764488697052002
+Large (>=96²@640),Round (0.67-1.5),Large × Round (n=33),33,Exp5_Ciccone_Zhao_TL,0.9696969696969697,0.863632321357727
+Large (>=96²@640),Non-Round,Large × Non-Round (n=74),74,Exp1_Pretrained_COCO,0.5,0.8093765377998352
+Large (>=96²@640),Non-Round,Large × Non-Round (n=74),74,Exp2_Finetuned_Pretrained,0.972972972972973,0.8574450016021729
+Large (>=96²@640),Non-Round,Large × Non-Round (n=74),74,Exp3_Ciccone_P2_PBFPN,0.9864864864864865,0.8558990359306335
+Large (>=96²@640),Non-Round,Large × Non-Round (n=74),74,Exp4_Zhao_ProxyVis_TL,0.9864864864864865,0.873956024646759
+Large (>=96²@640),Non-Round,Large × Non-Round (n=74),74,Exp5_Ciccone_Zhao_TL,0.9864864864864865,0.8489035964012146

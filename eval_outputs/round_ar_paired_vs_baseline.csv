@@ -1,0 +1,5 @@
+Model,Baseline,n_Round_GT,Recovered (+Hit),Regressed (-Miss),Net_Delta_Hits,Delta_Recall_Round,McNemar_p,n_Both_Hit,Delta_MeanIoU_Both,Wilcoxon_IoU_p
+Exp1_Pretrained_COCO,Exp2_Finetuned_Pretrained,150,0,110,-110,-0.7333,0.0,27,-0.0989,0.002
+Exp3_Ciccone_P2_PBFPN,Exp2_Finetuned_Pretrained,150,2,5,-3,-0.02,0.4531,132,-0.0052,0.1374
+Exp4_Zhao_ProxyVis_TL,Exp2_Finetuned_Pretrained,150,1,1,0,0.0,1.0,136,-0.0065,0.1474
+Exp5_Ciccone_Zhao_TL,Exp2_Finetuned_Pretrained,150,3,6,-3,-0.02,0.5078,131,-0.0084,0.0326
