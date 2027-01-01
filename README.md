@@ -6,7 +6,7 @@ dashboard Streamlit untuk melihat perbandingan metrik dan mencoba inferensi lang
 
 ## Hasil
 
-Evaluasi di test split SARD, imgsz 640. Sumber angka: `eval_outputs/`.
+Evaluasi di test split SARD, imgsz 640. Sumber angka: `Model V1/eval_outputs/`.
 
 | Eksperimen | Konfigurasi | mAP@50 | mAP@50:95 | mAP@75 | Params | FPS |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Bobot model (`Exp*/weights/best.pt`, ±22 MB per model) sudah ada di repo. Dua halaman:
+Bobot model (`Model V1/Exp*/weights/best.pt`, ±22 MB per model) sudah ada di repo. Dua halaman:
 
 - **Evaluasi** — perbandingan 4 model: metrik, riwayat training dari `results.csv`, FPS.
 - **Deteksi** — upload gambar atau kamera, slider confidence & IoU, bisa membandingkan
@@ -70,7 +70,8 @@ Diuji dengan Streamlit 1.69 + ultralytics 8.4; device dipilih otomatis (CUDA kal
 ```
 app.py                          # dashboard
 Copy_of_Back_in_Black.ipynb     # training + evaluasi semua eksperimen (Colab)
-Exp*/                           # bobot + artefak training (results.csv, kurva, confusion matrix)
-eval_outputs/                   # metrik test split + analisis size × aspect ratio
+Model V1/                       # artefak model V1
+  Exp*/                         # bobot + artefak training (results.csv, kurva, confusion matrix)
+  eval_outputs/                 # metrik test split + analisis size × aspect ratio
 .streamlit/config.toml          # tema dashboard
 ```

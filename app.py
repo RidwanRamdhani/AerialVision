@@ -21,6 +21,7 @@ from PIL import Image
 from ultralytics import YOLO
 
 BASE_DIR = Path(__file__).resolve().parent
+MODEL_ROOT = BASE_DIR / "Model V1"
 DEVICE = "0" if torch.cuda.is_available() else "cpu"
 DEVICE_LABEL = "CUDA GPU" if DEVICE != "cpu" else "CPU"
 
@@ -33,7 +34,7 @@ MODELS = {
         "short_label": "Exp2 · Fine-tuned",
         "label": "Exp2 · Fine-tuned Pretrained",
         "desc": "YOLOv8s pretrained COCO di-fine-tune ke data. Baseline terbaik & tercepat.",
-        "weights": BASE_DIR / "Exp2_Finetuned_Pretrained" / "weights" / "best.pt",
+        "weights": MODEL_ROOT / "Exp2_Finetuned_Pretrained" / "weights" / "best.pt",
         "params_m": 11.14,
         "fps": 102.5,
         "p": 0.9657,
@@ -50,7 +51,7 @@ MODELS = {
         "short_label": "Exp3 · P2-PBFPN",
         "label": "Exp3 · Ciccone P2-PBFPN",
         "desc": "Arsitektur modifikasi (tambah head P2 + PBFPN) untuk objek kecil. Lebih lambat, AP@75 sedikit lebih tinggi.",
-        "weights": BASE_DIR / "Exp3_Ciccone_P2_PBFPN" / "weights" / "best.pt",
+        "weights": MODEL_ROOT / "Exp3_Ciccone_P2_PBFPN" / "weights" / "best.pt",
         "params_m": 10.72,
         "fps": 70.7,
         "p": 0.9401,
@@ -67,7 +68,7 @@ MODELS = {
         "short_label": "Exp4 · ProxyVis Loss",
         "label": "Exp4 · Zhao ProxyVis Loss",
         "desc": "YOLOv8s + Proxy Visibility Loss (Zhao): bobot loss IoU diturunkan ke 0.75 untuk kotak 'round' (AR 0.67–1.5). Akurasi & kecepatan mirip Exp2.",
-        "weights": BASE_DIR / "Exp4_Zhao_ProxyVis_TL" / "weights" / "best.pt",
+        "weights": MODEL_ROOT / "Exp4_Zhao_ProxyVis_TL" / "weights" / "best.pt",
         "params_m": 11.14,
         "fps": 102.4,
         "p": 0.9560,
@@ -84,7 +85,7 @@ MODELS = {
         "short_label": "Exp5 · Ciccone+Zhao",
         "label": "Exp5 · Ciccone + Zhao (Loss)",
         "desc": "Kombinasi arsitektur Ciccone P2-PBFPN + Proxy Visibility Loss (Zhao). FPPI terendah, tapi paling lambat.",
-        "weights": BASE_DIR / "Exp5_Ciccone_Zhao_TL" / "weights" / "best.pt",
+        "weights": MODEL_ROOT / "Exp5_Ciccone_Zhao_TL" / "weights" / "best.pt",
         "params_m": 10.72,
         "fps": 66.9,
         "p": 0.9224,
@@ -530,7 +531,7 @@ def load_model(weights_path: str) -> YOLO:
 
 @st.cache_data(show_spinner=False)
 def load_training_history(model_key: str):
-    csv_path = BASE_DIR / model_key / "results.csv"
+    csv_path = MODEL_ROOT / model_key / "results.csv"
     if not csv_path.exists():
         return None
     try:
