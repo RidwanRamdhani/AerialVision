@@ -21,7 +21,8 @@ from PIL import Image
 from ultralytics import YOLO
 
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_ROOT = BASE_DIR / "Model V1"
+MODEL_V1_ROOT = BASE_DIR / "Model V1"
+MODEL_V2_ROOT = BASE_DIR / "Model V2"
 DEVICE = "0" if torch.cuda.is_available() else "cpu"
 DEVICE_LABEL = "CUDA GPU" if DEVICE != "cpu" else "CPU"
 
@@ -34,7 +35,8 @@ MODELS = {
         "short_label": "Exp2 · Fine-tuned",
         "label": "Exp2 · Fine-tuned Pretrained",
         "desc": "YOLOv8s pretrained COCO di-fine-tune ke data. Baseline terbaik & tercepat.",
-        "weights": MODEL_ROOT / "Exp2_Finetuned_Pretrained" / "weights" / "best.pt",
+        "weights": MODEL_V1_ROOT / "Exp2_Finetuned_Pretrained" / "weights" / "best.pt",
+        "run_dir": MODEL_V1_ROOT / "Exp2_Finetuned_Pretrained",
         "params_m": 11.14,
         "fps": 102.5,
         "p": 0.9657,
@@ -51,7 +53,8 @@ MODELS = {
         "short_label": "Exp3 · P2-PBFPN",
         "label": "Exp3 · Ciccone P2-PBFPN",
         "desc": "Arsitektur modifikasi (tambah head P2 + PBFPN) untuk objek kecil. Lebih lambat, AP@75 sedikit lebih tinggi.",
-        "weights": MODEL_ROOT / "Exp3_Ciccone_P2_PBFPN" / "weights" / "best.pt",
+        "weights": MODEL_V1_ROOT / "Exp3_Ciccone_P2_PBFPN" / "weights" / "best.pt",
+        "run_dir": MODEL_V1_ROOT / "Exp3_Ciccone_P2_PBFPN",
         "params_m": 10.72,
         "fps": 70.7,
         "p": 0.9401,
@@ -68,7 +71,8 @@ MODELS = {
         "short_label": "Exp4 · ProxyVis Loss",
         "label": "Exp4 · Zhao ProxyVis Loss",
         "desc": "YOLOv8s + Proxy Visibility Loss (Zhao): bobot loss IoU diturunkan ke 0.75 untuk kotak 'round' (AR 0.67–1.5). Akurasi & kecepatan mirip Exp2.",
-        "weights": MODEL_ROOT / "Exp4_Zhao_ProxyVis_TL" / "weights" / "best.pt",
+        "weights": MODEL_V1_ROOT / "Exp4_Zhao_ProxyVis_TL" / "weights" / "best.pt",
+        "run_dir": MODEL_V1_ROOT / "Exp4_Zhao_ProxyVis_TL",
         "params_m": 11.14,
         "fps": 102.4,
         "p": 0.9560,
@@ -85,7 +89,8 @@ MODELS = {
         "short_label": "Exp5 · Ciccone+Zhao",
         "label": "Exp5 · Ciccone + Zhao (Loss)",
         "desc": "Kombinasi arsitektur Ciccone P2-PBFPN + Proxy Visibility Loss (Zhao). FPPI terendah, tapi paling lambat.",
-        "weights": MODEL_ROOT / "Exp5_Ciccone_Zhao_TL" / "weights" / "best.pt",
+        "weights": MODEL_V1_ROOT / "Exp5_Ciccone_Zhao_TL" / "weights" / "best.pt",
+        "run_dir": MODEL_V1_ROOT / "Exp5_Ciccone_Zhao_TL",
         "params_m": 10.72,
         "fps": 66.9,
         "p": 0.9224,
@@ -96,6 +101,42 @@ MODELS = {
         "map50_95": 0.6105,
         "fppi": 0.1456,
         "fnr": 0.0997,
+    },
+    "ModelA_Stage2_Mixed": {
+        "short": "Model A",
+        "short_label": "Model A · 2-Stage",
+        "label": "Model A · V2 Plain 2-Stage",
+        "desc": "YOLOv8s plain, 2-stage fine-tuning: C2A clean lalu Mixed Replay SARD + C2A. Kuat di C2A/tiny object, SARD lebih rendah dari V1.",
+        "weights": MODEL_V2_ROOT / "ModelA_Stage2_Mixed" / "weights" / "best.pt",
+        "run_dir": MODEL_V2_ROOT / "ModelA_Stage2_Mixed",
+        "params_m": 11.14,
+        "fps": 93.7,
+        "p": 0.8262,
+        "r": 0.7145,
+        "f1": 0.7663,
+        "map50": 0.7829,
+        "map75": 0.3986,
+        "map50_95": 0.4187,
+        "fppi": 0.1930,
+        "fnr": 0.2855,
+    },
+    "ModelB_Stage2_Mixed": {
+        "short": "Model B",
+        "short_label": "Model B · 2-Stage",
+        "label": "Model B · V2 Ciccone-Zhao 2-Stage",
+        "desc": "YOLOv8s P2-PB-FPN + Zhao loss, 2-stage: Stage 1 pose-guided (C2A), Stage 2 AR-proxy (Mixed Replay SARD + C2A). Terbaik di C2A, paling rendah di SARD.",
+        "weights": MODEL_V2_ROOT / "ModelB_Stage2_Mixed" / "weights" / "best.pt",
+        "run_dir": MODEL_V2_ROOT / "ModelB_Stage2_Mixed",
+        "params_m": 10.72,
+        "fps": 69.7,
+        "p": 0.7592,
+        "r": 0.6503,
+        "f1": 0.7005,
+        "map50": 0.7196,
+        "map75": 0.2966,
+        "map50_95": 0.3464,
+        "fppi": 0.2649,
+        "fnr": 0.3497,
     },
 }
 
@@ -310,7 +351,7 @@ html, body { font-family: 'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif !i
 .stDownloadButton > button[kind="secondary"]:hover { border-color: var(--blue) !important; color: var(--blue) !important; }
 
 /* ---------- Experiment columns ---------- */
-.exp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.exp-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; }
 .exp-col {
     position: relative; padding: 14px 12px 0 12px; border-left: 1px solid var(--line);
     display: flex; flex-direction: column; align-items: center; min-width: 0;
@@ -501,6 +542,8 @@ html, body { font-family: 'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif !i
     .card { padding: 18px; }
     [data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"] { padding: 18px !important; }
     .cmp-word { padding-bottom: 0; text-align: left; }
+    .exp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+    .exp-col:nth-child(3n + 1) { border-left: none; }
     .exp-bar-wrap { height: 150px; }
     .exp-bar { width: 34px; }
     .exp-col { padding: 12px 6px 0 6px; }
@@ -531,7 +574,7 @@ def load_model(weights_path: str) -> YOLO:
 
 @st.cache_data(show_spinner=False)
 def load_training_history(model_key: str):
-    csv_path = MODEL_ROOT / model_key / "results.csv"
+    csv_path = MODELS[model_key]["run_dir"] / "results.csv"
     if not csv_path.exists():
         return None
     try:
@@ -851,6 +894,78 @@ def metrics_table_html(selected_key: str) -> str:
                       highlight_row=keys.index(selected_key), max_height=420)
 
 
+CSV_TO_MODEL = {
+    "Exp2_Baseline": "Exp2_Finetuned_Pretrained",
+    "Exp3_Ciccone": "Exp3_Ciccone_P2_PBFPN",
+    "Exp4_Zhao": "Exp4_Zhao_ProxyVis_TL",
+    "Exp5_CicconeZhao": "Exp5_Ciccone_Zhao_TL",
+    "ModelA_2Stage_Plain": "ModelA_Stage2_Mixed",
+    "ModelB_2Stage_CZ": "ModelB_Stage2_Mixed",
+}
+
+
+@st.cache_data(show_spinner=False)
+def load_eval_csv(filename: str):
+    csv_path = MODEL_V2_ROOT / "eval_in_the_light" / filename
+    if not csv_path.exists():
+        return None
+    try:
+        return pd.read_csv(csv_path)
+    except Exception:
+        return None
+
+
+def _model_label(csv_name: str) -> str:
+    key = CSV_TO_MODEL.get(csv_name)
+    return MODELS[key]["label"] if key in MODELS else csv_name
+
+
+def c2a_metrics_table_html(selected_key: str) -> str:
+    df = load_eval_csv("c2a_clean_test_overall.csv")
+    if df is None or df.empty:
+        return '<div class="caption">Hasil evaluasi C2A Clean Test tidak ditemukan.</div>'
+    headers = [
+        "Model", "Precision", "Recall", "F1", "AP@50", "AP@75", "AP@50:95",
+        "FPPI", "FPS",
+    ]
+    rows = []
+    highlight = None
+    for _, r in df.iterrows():
+        if CSV_TO_MODEL.get(r["Model"]) == selected_key:
+            highlight = len(rows)
+        rows.append([
+            _model_label(r["Model"]), f'{r["P@0.25"]:.3f}', f'{r["R@0.25"]:.3f}',
+            f'{r["F1@0.25"]:.3f}', f'{r["AP@50"]:.3f}', f'{r["AP@75"]:.3f}',
+            f'{r["AP@50:95"]:.3f}', f'{r["FPPI"]:.3f}', f'{r["FPS"]:.1f}',
+        ])
+    return html_table(headers, rows, numeric_cols=set(range(1, 9)),
+                      highlight_row=highlight, max_height=420)
+
+
+def cross_domain_table_html(selected_key: str) -> str:
+    df = load_eval_csv("cross_domain_summary.csv")
+    if df is None or df.empty:
+        return '<div class="caption">Ringkasan lintas-domain tidak ditemukan.</div>'
+    headers = [
+        "Model", "SARD AP@50", "SARD R@50 Wide", "SARD FPPI", "C2A AP@50",
+        "C2A AP@50:95", "C2A R@50 Tiny × Persegi", "C2A R@50 Tiny × Non-Upright",
+        "C2A R@50 Micro (<8×8)",
+    ]
+    value_cols = [
+        "SARD AP@50", "SARD R@50 Wide", "SARD FPPI", "C2A AP@50",
+        "C2A AP@50:95", "C2A R@50 Tiny x Persegi-ish",
+        "C2A R@50 Tiny x Non-Upright", "C2A R@50 Micro (<8x8)",
+    ]
+    rows = []
+    highlight = None
+    for _, r in df.iterrows():
+        if CSV_TO_MODEL.get(r["Model"]) == selected_key:
+            highlight = len(rows)
+        rows.append([_model_label(r["Model"])] + [f'{float(r[c]):.3f}' for c in value_cols])
+    return html_table(headers, rows, numeric_cols=set(range(1, len(headers))),
+                      highlight_row=highlight, max_height=420)
+
+
 def confidence_buckets_html(confs) -> str:
     confs = list(confs)
     buckets = [
@@ -1012,10 +1127,24 @@ def render_evaluation(a_key: str, comp_key):
 
     with st.container(border=True):
         st.markdown(
-            card_head("Tabel metrik", "Data validasi · 4 model · baris terpilih disorot"),
+            card_head("Tabel metrik · SARD Test", f"Data evaluasi SARD · {len(MODELS)} model · baris terpilih disorot"),
             unsafe_allow_html=True,
         )
         st.markdown(metrics_table_html(a_key), unsafe_allow_html=True)
+
+    with st.container(border=True):
+        st.markdown(
+            card_head("Tabel metrik · C2A Clean Test", f"Domain C2A (objek kecil/pose) · {len(MODELS)} model · baris terpilih disorot"),
+            unsafe_allow_html=True,
+        )
+        st.markdown(c2a_metrics_table_html(a_key), unsafe_allow_html=True)
+
+    with st.container(border=True):
+        st.markdown(
+            card_head("Ringkasan lintas-domain", "SARD Test vs C2A Clean Test · baris terpilih disorot"),
+            unsafe_allow_html=True,
+        )
+        st.markdown(cross_domain_table_html(a_key), unsafe_allow_html=True)
 
 
 def png_bytes(annotated) -> bytes:

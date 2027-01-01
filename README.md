@@ -59,7 +59,7 @@ streamlit run app.py
 
 Bobot model (`Model V1/Exp*/weights/best.pt`, ±22 MB per model) sudah ada di repo. Dua halaman:
 
-- **Evaluasi** — perbandingan 4 model: metrik, riwayat training dari `results.csv`, FPS.
+- **Evaluasi** — perbandingan 6 model (V1 Exp2–Exp5 + V2 Model A/B): metrik, riwayat training dari `results.csv`, FPS.
 - **Deteksi** — upload gambar atau kamera, slider confidence & IoU, bisa membandingkan
   dua model berdampingan.
 
