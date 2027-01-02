@@ -35,12 +35,12 @@ BUCKET_ORDER = [
 # Format: (nama_kolom, path_weight, is_coco_pretrained)
 MODELS = [
     ("Exp1", ROOT / "yolov8s.pt", True),
-    ("Exp2", ROOT / "Exp2_Finetuned_Pretrained" / "weights" / "best.pt", False),
-    ("Exp3", ROOT / "Exp3_Ciccone_P2_PBFPN" / "weights" / "best.pt", False),
-    ("Exp4", ROOT / "Exp4_Zhao_ProxyVis_TL" / "weights" / "best.pt", False),
-    ("Exp5", ROOT / "Exp5_Ciccone_Zhao_TL" / "weights" / "best.pt", False),
-    ("ModelA", ROOT / "runs" / "thunderstruck" / "ModelA_Stage2_Mixed" / "weights" / "best.pt", False),
-    ("ModelB", ROOT / "runs" / "thunderstruck" / "ModelB_Stage2_Mixed" / "weights" / "best.pt", False),
+    ("Exp2", ROOT / "Model V1" / "Exp2_Finetuned_Pretrained" / "weights" / "best.pt", False),
+    ("Exp3", ROOT / "Model V1" / "Exp3_Ciccone_P2_PBFPN" / "weights" / "best.pt", False),
+    ("Exp4", ROOT / "Model V1" / "Exp4_Zhao_ProxyVis_TL" / "weights" / "best.pt", False),
+    ("Exp5", ROOT / "Model V1" / "Exp5_Ciccone_Zhao_TL" / "weights" / "best.pt", False),
+    ("ModelA", ROOT / "Model V2" / "ModelA_Stage2_Mixed" / "weights" / "best.pt", False),
+    ("ModelB", ROOT / "Model V2" / "ModelB_Stage2_Mixed" / "weights" / "best.pt", False),
 ]
 
 
@@ -108,7 +108,12 @@ def evaluate_size_round(img_paths, label_fn, dataset_name):
 
     for name, weight_path, is_coco in MODELS:
         # Exp1 memakai yolov8s.pt COCO yang otomatis diunduh jika belum ada di root
-        model_src = str(weight_path) if weight_path.exists() else "yolov8s.pt"
+        if weight_path.exists():
+            model_src = str(weight_path)
+        elif is_coco:
+            model_src = "yolov8s.pt"
+        else:
+            raise FileNotFoundError(f"Bobot {name} tidak ditemukan: {weight_path}")
         model = YOLO(model_src)
         hits = np.zeros(len(gt_df), dtype=bool)
         offset = 0
